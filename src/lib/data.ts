@@ -13,7 +13,7 @@ export const profile = {
   githubUsername: "ranatalhamajid1",
   linkedin:
     "https://www.linkedin.com/in/rana-muhammad-talha-majid-25233228b/",
-  photo: "/Assets/talha.jpg",
+  photo: "/Assets/talha g.jpg",
   status: [
     "Available for Freelance",
     "Open to Full-Time Opportunities",
