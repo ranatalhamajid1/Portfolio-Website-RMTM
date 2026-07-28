@@ -7,6 +7,7 @@ import ScrollProgress from "@/components/ScrollProgress";
 import Nav from "@/components/Nav";
 import RocketChat from "@/components/RocketChat";
 import { profile } from "@/lib/data";
+import { Analytics } from "@vercel/analytics/next";
 
 export const metadata: Metadata = {
   title: `${profile.name} — ${profile.title}`,
@@ -56,6 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main className="relative z-[2]">{children}</main>
         </SmoothScroll>
         <RocketChat />
+        <Analytics />
       </body>
     </html>
   );
