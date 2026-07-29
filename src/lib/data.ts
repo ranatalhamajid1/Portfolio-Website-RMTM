@@ -448,7 +448,7 @@ export const blogPosts: BlogPost[] = [
     category: "AI",
     date: "February 2026",
     image: "/blog/images/ai-cybersecurity.png",
-    href: "/blog/ai-in-cybersecurity.html",
+    href: "/blog/ai-in-cybersecurity",
   },
   {
     slug: "beginner-hacker-tools",
@@ -458,7 +458,7 @@ export const blogPosts: BlogPost[] = [
     category: "Security",
     date: "January 2026",
     image: "/blog/images/hacker-tools.png",
-    href: "/blog/beginner-hacker-tools.html",
+    href: "/blog/beginner-hacker-tools",
   },
   {
     slug: "dev-to-cybersecurity",
@@ -468,7 +468,7 @@ export const blogPosts: BlogPost[] = [
     category: "Career",
     date: "December 2025",
     image: "/blog/images/dev-to-cyber.png",
-    href: "/blog/dev-to-cybersecurity.html",
+    href: "/blog/dev-to-cybersecurity",
   },
   {
     slug: "devsecops-simplified",
@@ -478,7 +478,7 @@ export const blogPosts: BlogPost[] = [
     category: "DevSecOps",
     date: "November 2025",
     image: "/blog/images/devsecops.png",
-    href: "/blog/devsecops-simplified.html",
+    href: "/blog/devsecops-simplified",
   },
   {
     slug: "how-hackers-think",
@@ -488,7 +488,7 @@ export const blogPosts: BlogPost[] = [
     category: "Security",
     date: "October 2025",
     image: "/blog/images/hackers-think.png",
-    href: "/blog/how-hackers-think.html",
+    href: "/blog/how-hackers-think",
   },
   {
     slug: "how-websites-get-hacked",
@@ -498,7 +498,7 @@ export const blogPosts: BlogPost[] = [
     category: "Security",
     date: "September 2025",
     image: "/blog/images/websites-hacked.png",
-    href: "/blog/how-websites-get-hacked.html",
+    href: "/blog/how-websites-get-hacked",
   },
   {
     slug: "password-already-broken",
@@ -508,7 +508,7 @@ export const blogPosts: BlogPost[] = [
     category: "Security",
     date: "August 2025",
     image: "/blog/images/password-broken.png",
-    href: "/blog/password-already-broken.html",
+    href: "/blog/password-already-broken",
   },
   {
     slug: "why-devs-ignore-security",
@@ -518,6 +518,6 @@ export const blogPosts: BlogPost[] = [
     category: "DevSecOps",
     date: "July 2025",
     image: "/blog/images/devs-ignore-security.png",
-    href: "/blog/why-devs-ignore-security.html",
+    href: "/blog/why-devs-ignore-security",
   },
 ];

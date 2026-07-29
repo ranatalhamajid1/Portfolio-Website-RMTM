@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sun, Moon } from "lucide-react";
+import { usePathname } from "next/navigation";
 import MagneticButton from "./MagneticButton";
 import { nav, profile } from "@/lib/data";
 
@@ -12,6 +13,8 @@ export default function Nav() {
   const [active, setActive] = useState("");
   const [open, setOpen] = useState(false);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const pathname = usePathname();
+  const isOnBlogPage = pathname.startsWith("/blog/");
 
   useEffect(() => {
     const saved = localStorage.getItem("theme") as "dark" | "light" | null;
@@ -69,7 +72,7 @@ export default function Nav() {
         } ${pastHero ? "lg:-translate-y-full lg:opacity-0" : "lg:translate-y-0 lg:opacity-100"}`}
       >
         <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-6 px-5 sm:px-8">
-          <a href="#hero" className="flex items-center gap-2.5 font-display text-lg font-bold tracking-tight">
+          <a href={isOnBlogPage ? "/#hero" : "#hero"} className="flex items-center gap-2.5 font-display text-lg font-bold tracking-tight">
             <span className="flex h-[30px] w-[30px] items-center justify-center rounded-[9px] bg-sapphire-deep border border-brass/30 shadow-[0_0_12px_rgba(212,175,55,0.2)]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/Assets/tm-logo-theme.svg" alt="TM" className="h-full w-full rounded-[8px]" />
@@ -81,7 +84,7 @@ export default function Nav() {
             {nav.map((item) => (
               <li key={item.href} className="relative">
                 <a
-                  href={item.href}
+                  href={isOnBlogPage ? `/${item.href}` : item.href}
                   className={`text-[0.86rem] transition-colors duration-300 ${
                     active === item.href ? "text-white" : "text-white/75 hover:text-white"
                   }`}
@@ -157,7 +160,7 @@ export default function Nav() {
             {nav.map((item) => (
               <a
                 key={item.href}
-                href={item.href}
+                href={isOnBlogPage ? `/${item.href}` : item.href}
                 onClick={() => setOpen(false)}
                 className="font-display text-2xl font-medium text-white"
               >

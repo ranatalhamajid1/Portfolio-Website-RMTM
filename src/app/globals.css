@@ -284,3 +284,109 @@ h4 {
   background: var(--border-strong);
   border-radius: 8px;
 }
+
+/* ─── Blog Article Prose ─────────────────────────────────────────────────── */
+.blog-content {
+  color: var(--foreground);
+  font-family: var(--font-body);
+  line-height: 1.8;
+  font-size: 1.0625rem;
+}
+
+.blog-content p {
+  margin-bottom: 1.4rem;
+  color: var(--text-soft);
+}
+
+.blog-content h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--foreground);
+  margin-top: 2.5rem;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.blog-content h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  font-weight: 600;
+  color: var(--foreground);
+  margin-top: 2rem;
+  margin-bottom: 0.65rem;
+}
+
+.blog-content strong {
+  font-weight: 700;
+  color: var(--color-brass);
+}
+
+.blog-content em {
+  color: var(--text-soft);
+}
+
+.blog-content code {
+  font-family: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+  font-size: 0.875em;
+  color: var(--color-brass-soft);
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.15em 0.4em;
+}
+
+.blog-content pre {
+  background: var(--background-deep);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  overflow-x: auto;
+  margin-bottom: 1.6rem;
+}
+
+.blog-content pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 0.875rem;
+  color: var(--text-soft);
+}
+
+.blog-content ul,
+.blog-content ol {
+  margin-bottom: 1.4rem;
+  padding-left: 1.5rem;
+  color: var(--text-soft);
+}
+
+.blog-content ul { list-style: disc; }
+.blog-content ol { list-style: decimal; }
+
+.blog-content li {
+  margin-bottom: 0.45rem;
+}
+
+.blog-content a {
+  color: var(--color-brass);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  transition: text-decoration-color 0.2s;
+}
+
+.blog-content a:hover {
+  text-decoration-color: var(--color-brass);
+}
+
+.blog-content blockquote {
+  border-left: 3px solid var(--color-brass);
+  margin: 1.5rem 0;
+  padding: 0.75rem 1.25rem;
+  background: var(--glass);
+  border-radius: 0 10px 10px 0;
+  color: var(--text-soft);
+  font-style: italic;
+}
+
