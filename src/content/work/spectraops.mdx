@@ -1,0 +1,27 @@
+import tools from "@/assets/work/spectraops-tools.webp";
+
+## The problem
+
+A company website often starts as a few pages and then grows. Enquiries, job applications and orders pile up in an inbox. I wanted to practise building both sides: the public site, and the panel the team uses behind it.
+
+SpectraOps is a practice project. The company and its services are examples.
+
+## What I built
+
+The public side has service pages, a blog and a contact form. There is also a page of small security tools, such as a password check and a security header check.
+
+<Shot
+  src={tools}
+  alt="Security tools page with a list of tools and a form to run one."
+  caption="The tools page. Each tool runs from the same simple form."
+/>
+
+The private side is an admin panel for enquiries, job applications, orders and visitor numbers. It supports a second login step, and it blocks repeated login attempts for 15 minutes.
+
+## One hard decision
+
+I had to choose where the data lives. A separate database server is the usual answer, but it is one more thing to set up, pay for and keep safe.
+
+I chose SQLite, which keeps everything in a single file next to the app. For a small site with one admin team, it is simple to run and simple to back up.
+
+The catch is hosting. The file needs a server with permanent storage, or the data is lost when the app restarts. For a busy site with several servers, I would choose PostgreSQL instead.

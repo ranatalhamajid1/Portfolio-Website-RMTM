@@ -1,0 +1,39 @@
+import timetable from "@/assets/work/unimate-timetable.webp";
+import academics from "@/assets/work/unimate-academics.webp";
+import expenses from "@/assets/work/unimate-expenses.webp";
+
+## The problem
+
+University life is spread across chat groups, paper timetables and spreadsheets. It is easy to miss a deadline, or to find out too late that your attendance has dropped below the limit.
+
+## What I built
+
+UniMate puts it all behind one login. The overview shows today's classes, what is due and where the free time is. Other pages hold the weekly timetable, assignments, exams, grades, attendance and spending.
+
+<Shot
+  src={timetable}
+  alt="Weekly timetable with colour-coded classes from Monday to Friday."
+  caption="The weekly timetable. A new class that overlaps another one is flagged."
+/>
+
+The study assistant uses Google Gemini. It can suggest what to study next, based on the student's own exams and deadlines.
+
+<Shot
+  src={academics}
+  alt="Academic performance page with GPA, attendance and a warning on one course."
+  caption="Attendance per course, with a note on how many classes can still be missed."
+/>
+
+## One hard decision
+
+A general chatbot would have been quicker to add. But a study assistant that makes up a deadline is worse than none.
+
+So before each answer, the server reads the student's real records and sends them along with the question. The assistant is told to use only those records, and to say so when something is missing. Spending is left out on purpose, because it is private and has nothing to do with studying.
+
+The cost is more work on every question: more data to load, and a limit on how fast one person can ask.
+
+<Shot
+  src={expenses}
+  alt="Expenses page with spending by category and by month."
+  caption="Spending by category. The study assistant never sees this page."
+/>

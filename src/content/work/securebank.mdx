@@ -1,0 +1,32 @@
+import transactions from "@/assets/work/securebank-transactions.webp";
+import admin from "@/assets/work/securebank-admin.webp";
+
+## The problem
+
+I wanted to practise the parts of a banking app that hurt most when they go wrong: stolen logins and money that moves twice. SecureBank is a demo. It is not a real bank and holds no real money.
+
+## What I built
+
+Customers can sign up, send money to each other, manage a virtual card and see their history. Admins get a separate dashboard for users and transfers.
+
+Logging in gives the browser a short pass that lasts 15 minutes and a longer one that renews it. Both sit in cookies that page scripts cannot read. Customers can add a second login step with an authenticator app, and every transfer needs a PIN.
+
+<Shot
+  src={transactions}
+  alt="Transactions page listing money sent to and received from a demo friend."
+  caption="Transfer history. Each transfer has its own receipt."
+/>
+
+## One hard decision
+
+The simple way to move money is two steps: take it from one account, then add it to the other. If the server stops in between, the money is gone. If someone taps "Send" twice, it leaves twice.
+
+I made both steps one database transaction, so either both happen or neither does. Each transfer also carries its own ID. If the same ID arrives again, the app returns the first receipt and does not send the money again.
+
+This makes the code longer, and the database needs a setup that supports transactions. For money, I think that is the right trade.
+
+<Shot
+  src={admin}
+  alt="Admin dashboard with totals for users, cards and transfers, and a list of alerts."
+  caption="The admin dashboard. All names and amounts here are test data."
+/>

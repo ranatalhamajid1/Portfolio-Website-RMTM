@@ -1,0 +1,34 @@
+import form from "@/assets/work/route-planner-form.webp";
+import log from "@/assets/work/route-planner-log.webp";
+
+## The problem
+
+Truck drivers in the United States have strict limits on driving time. They must stop, rest and record every hour of the day in a log. Planning a long trip by hand means checking all of those rules again and again.
+
+I built this for a technical assessment, not for a paying client.
+
+## What I built
+
+You enter where the truck is, the pickup and the drop-off. The app finds the route and then plays the trip forward hour by hour.
+
+<Shot
+  src={form}
+  alt="Trip form with current location, pickup and drop-off."
+  caption="Three places are enough to plan a trip."
+/>
+
+It stops the driver after 11 hours of driving, adds a 30-minute break after 8 hours, and plans the 10-hour rest. It also adds fuel stops. Then it draws a daily log sheet for every day of the trip.
+
+<Shot
+  src={log}
+  alt="Driver's daily log with a line showing off duty, driving and on duty hours."
+  caption="A finished log sheet for day one, filled in by the app."
+/>
+
+## One hard decision
+
+The route comes from an outside map service. If that service is down, there is no route, and without a route there is no plan at all.
+
+I gave the app three ways to get the distance. It asks one map service first. If that fails, it asks a second one. If both fail, it estimates the road distance from the coordinates.
+
+The last option is less exact, but the driver still gets a legal plan instead of an error page.
