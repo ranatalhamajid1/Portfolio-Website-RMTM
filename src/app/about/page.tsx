@@ -20,11 +20,11 @@ const jobs = [
   { place: "NexaGrowth", role: "Founder", dates: "2026 to present" },
   {
     place: "StreamEdge Digital",
-    role: "Full Stack Engineer (internship)",
-    dates: "Jun 2025 to Jan 2026",
+    role: "Full Stack Developer Intern, first as AI Video Editor",
+    dates: "May 2025 to Jan 2026",
   },
   { place: "Professional Crew", role: "Video Editor (internship)", dates: "Jun 2025 to Jan 2026" },
-  { place: "Capxa", role: "Shopify Store Developer", dates: "May to Sep 2024" },
+  { place: "Capxa", role: "Shopify Intern", dates: "Jun to Aug 2024" },
 ];
 
 export default function About() {
