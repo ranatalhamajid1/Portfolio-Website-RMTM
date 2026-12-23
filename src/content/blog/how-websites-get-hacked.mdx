@@ -1,0 +1,35 @@
+A single misconfigured storage bucket can expose every record a company holds. Not through some sophisticated zero-day exploit. Not through a genius-level hack. Through a **configuration checkbox that someone forgot to uncheck.**
+
+Most website hacks aren't Hollywood. They're mundane, preventable, and devastatingly effective. Here are four typical examples of how it happens.
+
+## Case 1: The SQL Injection
+
+An online store. Custom PHP backend. The login form doesn't sanitize inputs. An attacker uses a basic SQL injection to dump the entire user database, including emails, hashed passwords, and billing addresses.
+
+The fix takes **a few lines of code** — prepared statements instead of string concatenation. The breach costs fines, legal fees, and lost customers.
+
+## Case 2: The WordPress Plugin Backdoor
+
+A popular WordPress plugin is compromised when its developer's email is hacked. The attacker pushes an update containing a backdoor. Every site that auto-updates is now compromised, and it can take weeks for anyone to notice.
+
+Lesson: **Your security is only as strong as your weakest dependency.** Vet your plugins. Monitor for unexpected changes. Never trust auto-updates blindly.
+
+## Case 3: The Exposed .env File
+
+A startup deploys their Node.js application with the `.env` file accessible via web browser. Database credentials, API keys, JWT secrets — everything needed to completely take over the application. A simple `curl https://example.com/.env` returns the keys to the kingdom.
+
+Fix: Proper `.gitignore`, web server configuration to block dotfiles, and never — *never* — store production secrets in files accessible to the web root.
+
+## Case 4: Cross-Site Scripting on a Banking Portal
+
+A bank's customer portal has an XSS vulnerability in the search function. An attacker crafts a link that, when clicked, executes JavaScript in the context of the logged-in user's session. Session tokens stolen. Accounts accessed. Transfers initiated.
+
+All because one input field accepted `<script>` tags. On a banking site. Let that sink in.
+
+## The Common Thread
+
+Every case above shares one thing: **the vulnerability was basic.** Not sophisticated. Not novel. Basic. SQL injection. Misconfigurations. Unvalidated inputs. Exposed secrets. These aren't advanced attacks — they're the cybersecurity equivalent of leaving your front door unlocked.
+
+The OWASP Top 10 hasn't changed dramatically in years because we keep making the same mistakes. The tools to prevent these attacks exist. The knowledge is freely available. What's missing is the **discipline to implement security consistently.**
+
+Every developer should be able to identify and prevent at least the OWASP Top 10. Not eventually. Now.

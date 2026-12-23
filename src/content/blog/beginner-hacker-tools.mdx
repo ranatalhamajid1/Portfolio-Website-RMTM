@@ -1,0 +1,39 @@
+When I first got into ethical hacking, I made the classic mistake: I downloaded every tool I could find. Dozens of scripts, frameworks, scanners — my Kali Linux was a digital junkyard. The result? I knew how to open twenty tools and use exactly zero of them properly.
+
+Here's what I wish someone told me: **you only need a handful of tools. Master those, and you'll outperform anyone with a hundred.**
+
+## 1. Nmap — The Reconnaissance King
+
+Before you can hack anything, you need to know what's there. Nmap is your eyes and ears. Port scanning, service detection, OS fingerprinting — it does it all. One command (`nmap -sV -sC target`) can tell you more about a system than the sysadmin knows.
+
+Learn Nmap first. Learn it well. It's the foundation of everything else.
+
+## 2. Burp Suite — The Web App Weapon
+
+If you're targeting web applications (and you should be — they're everywhere), Burp Suite is non-negotiable. The free Community Edition is enough to start. Intercept requests, modify parameters, discover hidden endpoints, test for injection points.
+
+I spent my first three months in cybersecurity living in Burp Suite's Proxy and Repeater tabs. Worth every minute.
+
+## 3. Wireshark — See the Invisible
+
+Network traffic is like a conversation happening all around you that you can't hear. Wireshark lets you listen. Every packet, every handshake, every data transfer — captured and decoded for your analysis.
+
+Understanding network traffic at the packet level separates script kiddies from real security professionals.
+
+## 4. Metasploit — The Exploitation Framework
+
+Once you've found a vulnerability, Metasploit helps you prove it's exploitable. A large library of modules, automated payloads, and a structured approach to penetration testing. But here's my warning: **don't start here.** Understand what's happening under the hood first, then let Metasploit speed up your workflow.
+
+## 5. John the Ripper & Hashcat — Password Crackers
+
+Every pentest eventually involves passwords. John and Hashcat are the industry standards for hash cracking. John for quick jobs, Hashcat for serious GPU-accelerated cracking. Learning hash types and cracking methodologies is a fundamental skill.
+
+## 6. A Linux Distribution (Kali or Parrot)
+
+This isn't a tool — it's your operating system. Kali Linux comes preloaded with security tools. Parrot OS is the lightweight alternative. Either way, get comfortable with Linux. The terminal is your command center.
+
+## The Real Tool Nobody Talks About
+
+The most important tool isn't software. It's **curiosity combined with persistence**. Every CTF I've solved, every room I've completed — the answer was never "use this specific tool." It was "keep thinking, keep trying, keep learning."
+
+Download these tools. Learn them. But never forget: the most powerful hacking tool is the one sitting between your ears.

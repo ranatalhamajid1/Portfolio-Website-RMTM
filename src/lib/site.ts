@@ -4,7 +4,7 @@ export const site = {
   fullName: "Rana Muhammad Talha Majid",
   title: "Talha Majid | Full-Stack Developer",
   description:
-    "Talha Majid is a full-stack developer in Pakistan. He builds secure web apps with React, Next.js and Node.js, and is available for freelance, full-time and remote work.",
+    "I'm Talha Majid, a full-stack developer in Pakistan. I build secure web apps with React, Next.js and Node.js. Available for freelance, full-time and remote work.",
   email: "talhamajid404@gmail.com",
 };
 
