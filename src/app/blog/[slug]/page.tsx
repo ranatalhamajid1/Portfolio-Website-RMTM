@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { JsonLd } from "@/components/json-ld";
 import { formatDate, getPost, posts } from "@/lib/posts";
+import { person, site } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -35,6 +37,16 @@ export default async function BlogPost({ params }: Props) {
 
   return (
     <article className="shell pb-24 pt-12 sm:pt-20">
+      <JsonLd
+        data={{
+          "@type": "BlogPosting",
+          headline: post.title,
+          description: post.description,
+          datePublished: post.date,
+          url: `${site.url}/blog/${post.slug}`,
+          author: { "@type": "Person", "@id": person["@id"], name: person.name, url: person.url },
+        }}
+      />
       <header className="max-w-[62rem]">
         <h1 className="text-section sm:text-[clamp(2.75rem,1.2rem+4vw,5rem)]">{post.title}</h1>
         <p className="mt-6 text-navy-soft">

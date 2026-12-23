@@ -24,3 +24,19 @@ export const contactLinks = [
     detail: "Freelancer profile",
   },
 ];
+
+export const person = {
+  "@type": "Person",
+  "@id": `${site.url}/#person`,
+  name: site.fullName,
+  alternateName: site.name,
+  url: site.url,
+  email: site.email,
+  jobTitle: "Full-stack developer",
+  address: { "@type": "PostalAddress", addressCountry: "PK" },
+  worksFor: { "@type": "Organization", name: "NexaGrowth", url: "https://nexagrowth.xyz" },
+  knowsAbout: ["React", "Next.js", "Node.js", "Web application security", "Shopify"],
+  sameAs: contactLinks
+    .filter(({ label }) => !["Email", "WhatsApp"].includes(label))
+    .map(({ href }) => href),
+};
