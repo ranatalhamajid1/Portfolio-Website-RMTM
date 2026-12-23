@@ -1,0 +1,86 @@
+/* ---------- Page changes ---------- */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(site-header) {
+  z-index: 100;
+  animation: none;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+/* A project's screenshot travels from the list to its own page. */
+::view-transition-group(.project-sheet) {
+  z-index: 10;
+  animation-duration: 620ms;
+  animation-timing-function: var(--settle);
+}
+
+::view-transition-old(.project-sheet),
+::view-transition-new(.project-sheet) {
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+::view-transition-old(.page) {
+  animation: page-out 160ms ease-in both;
+}
+
+::view-transition-new(.page) {
+  animation: page-in 620ms 90ms var(--settle) both;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(2.5rem);
+  }
+}
+
+/* ---------- Theme change: the new theme comes down like a sheet ---------- */
+html.theme-wipe .site-header {
+  view-transition-name: none;
+}
+
+html.theme-wipe::view-transition-old(root) {
+  z-index: 0;
+  animation: none;
+}
+
+html.theme-wipe::view-transition-new(root) {
+  z-index: 1;
+  mix-blend-mode: normal;
+  animation: wipe-down 820ms var(--slide) both;
+}
+
+@keyframes wipe-down {
+  from {
+    clip-path: polygon(0 0, 100% 0, 100% -18%, 0 0);
+  }
+  to {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 118%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}

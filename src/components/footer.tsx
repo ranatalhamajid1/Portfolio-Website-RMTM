@@ -1,26 +1,45 @@
 import Link from "next/link";
-import { contactLinks, site } from "@/lib/site";
+import { availability, contactLinks, navigation, resume, site } from "@/lib/site";
 
 export function Footer() {
   return (
-    <footer className="border-t border-line">
-      <div className="shell flex flex-col gap-x-10 gap-y-4 py-10 md:flex-row md:items-center md:justify-between">
-        <p>{site.fullName}, Pakistan</p>
-        <ul className="-mx-2 flex flex-wrap">
-          <li>
-            <Link href="/blog" className="flex min-h-11 items-center px-2 hover:underline">
-              Blog
-            </Link>
-          </li>
-          {contactLinks.map((link) => (
-            <li key={link.label}>
-              <a href={link.href} className="flex min-h-11 items-center px-2 hover:underline">
-                {link.label}
+    <footer className="site-footer">
+      <div className="shell grid-12 gap-y-12 pt-16 sm:pt-24">
+        <p className="type-title col-span-12 max-w-[18em] lg:col-span-6">{availability}</p>
+        <nav aria-label="Footer" className="col-span-6 sm:col-span-4 lg:col-span-3">
+          <h2 className="font-semibold tracking-normal">Pages</h2>
+          <ul className="mt-2">
+            {navigation.map(({ href, label }) => (
+              <li key={href}>
+                <Link href={href} className="link-row">
+                  {label}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <a href={resume} className="link-row">
+                Resume
               </a>
             </li>
-          ))}
-        </ul>
+          </ul>
+        </nav>
+        <div className="col-span-6 sm:col-span-4 lg:col-span-3">
+          <h2 className="font-semibold tracking-normal">Elsewhere</h2>
+          <ul className="mt-2">
+            {contactLinks.map((link) => (
+              <li key={link.label}>
+                <a href={link.href} className="link-row">
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
+      <p className="footer-name shell" aria-hidden="true">
+        <span className="thin">Talha</span> <span className="solid">Majid</span>
+      </p>
+      <p className="shell pb-8">{site.fullName}, Pakistan</p>
     </footer>
   );
 }

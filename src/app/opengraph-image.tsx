@@ -6,7 +6,8 @@ export const contentType = "image/png";
 
 export default function Image() {
   return ogImage(
-    "Web apps that work, and stay secure.",
-    "Talha Majid, full-stack developer. React, Next.js and Node.js.",
+    "Good on the surface,",
+    "solid underneath.",
+    "Talha Majid, full-stack developer. From the first screen to the database.",
   );
 }

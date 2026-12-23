@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import { getProject, projects } from "@/lib/projects";
+import { ButtonLink } from "@/components/button";
+import { Contents } from "@/components/contents";
+import { Page } from "@/components/page";
+import { ProjectSheet } from "@/components/project-sheet";
+import { getHeadings } from "@/lib/content";
+import { getProject, projects, type Project } from "@/lib/projects";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -27,79 +31,102 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+const layers = [
+  { key: "interface", name: "Interface", weight: 300 },
+  { key: "logic", name: "Logic", weight: 460 },
+  { key: "security", name: "Security", weight: 640 },
+  { key: "data", name: "Data", weight: 860 },
+] as const;
+
 export default async function CaseStudy({ params }: Props) {
   const { slug } = await params;
-  const index = projects.findIndex((item) => item.slug === slug);
-  const project = projects[index];
-  const next = projects[(index + 1) % projects.length];
+  const project = getProject(slug) as Project;
+  const next = projects[(projects.indexOf(project) + 1) % projects.length];
   const { default: Body } = await import(`@/content/work/${slug}.mdx`);
+  const headings = [
+    ...(await getHeadings("work", slug)),
+    { id: "layers", text: "Layer by layer" },
+  ];
 
   return (
-    <article className="shell pb-24 pt-12 sm:pt-20">
-      <header className="grid-12 gap-y-8">
-        <div className="col-span-12 lg:col-span-8">
-          <h1 className="text-display">{project.name}</h1>
-          <p className="text-lead mt-6 max-w-[34em]">{project.summary}</p>
-        </div>
-        <dl className="col-span-12 grid content-end gap-5 sm:grid-cols-2 lg:col-span-4 lg:grid-cols-1">
-          <div>
-            <dt className="font-bold">Type of project</dt>
-            <dd>{project.kind}</dd>
+    <Page>
+      <article>
+        <header className="shell pt-10 sm:pt-16">
+          <h1 className="type-giant" style={{ fontWeight: 760 }}>
+            {project.name}
+          </h1>
+          <div className="grid-12 mt-8 gap-y-8 sm:mt-10">
+            <div className="col-span-12 lg:col-span-6">
+              <p className="type-lead max-w-[28em]">{project.summary}</p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                {project.live && <ButtonLink href={project.live}>Open it live</ButtonLink>}
+                {project.code && (
+                  <ButtonLink href={project.code} quiet>
+                    View the code
+                  </ButtonLink>
+                )}
+              </div>
+              {project.liveNote && (
+                <p className="mt-6 max-w-[34em] text-ink-2">{project.liveNote}</p>
+              )}
+            </div>
+            <dl className="facts col-span-12 lg:col-span-5 lg:col-start-8">
+              <div>
+                <dt>Type</dt>
+                <dd>{project.kind}</dd>
+              </div>
+              <div>
+                <dt>My part</dt>
+                <dd>{project.part}</dd>
+              </div>
+              <div>
+                <dt>Built with</dt>
+                <dd>{project.stack.join(", ")}</dd>
+              </div>
+            </dl>
           </div>
-          <div>
-            <dt className="font-bold">Built with</dt>
-            <dd>{project.stack.join(", ")}</dd>
-          </div>
-        </dl>
-        <ul className="col-span-12 flex flex-wrap gap-3">
-          <li>
-            <a
-              href={project.live}
-              className="button bg-navy text-cream hover:bg-transparent hover:text-navy focus-visible:outline-navy"
-            >
-              Open the site
-            </a>
-          </li>
-          {project.code && (
-            <li>
-              <a href={project.code} className="button hover:bg-navy hover:text-cream focus-visible:outline-navy">
-                View the code
-              </a>
-            </li>
-          )}
-        </ul>
-      </header>
+        </header>
 
-      <Image
-        src={project.image}
-        alt={project.imageAlt}
-        sizes="(min-width: 1440px) 1312px, 92vw"
-        quality={85}
-        loading="eager"
-        fetchPriority="high"
-        className="mt-12 w-full rounded-lg border border-line sm:mt-16"
-      />
-
-      <div className="grid-12 mt-16 sm:mt-24">
-        <div className="prose col-span-12 lg:col-span-10 lg:col-start-3">
-          <Body />
+        <div
+          className="case-cover"
+          style={{ "--stage": project.tone } as React.CSSProperties}
+        >
+          <ProjectSheet project={project} sizes="(min-width: 100rem) 88rem, 92vw" alt={project.imageAlt} eager />
         </div>
-      </div>
 
-      <nav
-        aria-label="More projects"
-        className="mt-20 flex flex-wrap items-baseline justify-between gap-6 border-t border-line pt-8 sm:mt-28"
-      >
-        <p className="text-title font-bold tracking-tight">
-          Next:{" "}
-          <Link href={`/work/${next.slug}`} className="link">
-            {next.name}
-          </Link>
-        </p>
-        <Link href="/#contact" className="link font-semibold">
-          Start a project
+        <div className="shell reading">
+          <Contents headings={headings} />
+          <div className="prose">
+            <Body />
+          </div>
+        </div>
+
+        <section aria-labelledby="layers" className="shell pt-20 sm:pt-28">
+          <h2 id="layers" className="type-section">
+            Layer by layer
+          </h2>
+          <dl className="layer-table">
+            {layers.map((layer) => (
+              <div key={layer.key}>
+                <dt style={{ fontWeight: layer.weight }}>{layer.name}</dt>
+                <dd>{project.layers[layer.key]}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      </article>
+
+      <nav aria-label="Next project" className="next-project">
+        <Link href={`/work/${next.slug}`}>
+          <span className="shell block pb-10 pt-(--space-section) sm:pb-14">
+            <span className="type-title thin block">Next project</span>
+            <span className="project-name type-giant mt-3 block">{next.name}</span>
+          </span>
+          <span className="next-stage" style={{ "--stage": next.tone } as React.CSSProperties}>
+            <ProjectSheet project={next} sizes="(min-width: 64rem) 80vw, 92vw" />
+          </span>
         </Link>
       </nav>
-    </article>
+    </Page>
   );
 }

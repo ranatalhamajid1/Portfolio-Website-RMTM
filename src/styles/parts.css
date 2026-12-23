@@ -1,0 +1,258 @@
+/* ---------- Links and buttons ---------- */
+@utility link {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.26em;
+  text-decoration-color: var(--accent);
+  transition:
+    text-decoration-thickness var(--fast) ease-out,
+    color var(--fast) ease-out;
+
+  &:hover {
+    text-decoration-thickness: 3px;
+  }
+}
+
+/* A button is two sheets. The top one lifts and shows the one below. */
+.btn {
+  display: inline-block;
+  border-radius: var(--radius-s);
+  background: var(--accent);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.btn-face {
+  display: flex;
+  min-height: 3.5rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border-radius: inherit;
+  padding: 0.75rem 1.75rem;
+  background: var(--ink);
+  color: var(--bg);
+  transition: transform var(--medium) var(--settle);
+}
+
+.btn--quiet {
+  background: var(--ink);
+}
+
+.btn--quiet .btn-face {
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+
+@media (hover: hover) {
+  .btn:hover .btn-face {
+    transform: translate(-5px, -5px);
+  }
+}
+
+.btn:focus-visible .btn-face {
+  transform: translate(-5px, -5px);
+}
+
+.btn:active .btn-face {
+  transform: translate(0, 0);
+  transition-duration: 80ms;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--bg);
+  view-transition-name: site-header;
+}
+
+.site-header::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: var(--line);
+  content: "";
+}
+
+@supports (animation-timeline: scroll()) {
+  .site-header::after {
+    animation: fade-in linear both;
+    animation-timeline: scroll();
+    animation-range: 0 8rem;
+  }
+}
+
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+}
+
+.nav-link::after {
+  position: absolute;
+  right: 0;
+  bottom: 0.45rem;
+  left: 0;
+  height: 2px;
+  background: var(--accent);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--medium) var(--settle);
+}
+
+.nav-link:hover::after,
+.nav-link[data-active="true"]::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.nav-resume {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  border-radius: var(--radius-s);
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+  padding-inline: 1rem;
+  font-weight: 600;
+  transition:
+    background-color var(--fast) ease-out,
+    color var(--fast) ease-out;
+}
+
+.nav-resume:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.toggle {
+  position: relative;
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+}
+
+.toggle svg {
+  overflow: visible;
+}
+
+.toggle .cover {
+  transform: translate(14px, -14px);
+  transition: transform 600ms var(--settle);
+}
+
+.toggle .rays {
+  transform-origin: 12px 12px;
+  transition:
+    transform 600ms var(--settle),
+    opacity 200ms ease-out;
+}
+
+.toggle[aria-checked="true"] .cover {
+  transform: translate(0, 0);
+}
+
+.toggle[aria-checked="true"] .rays {
+  opacity: 0;
+  transform: scale(0.5) rotate(45deg);
+}
+
+/* ---------- Mobile menu ---------- */
+.menu {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  transform: translateY(-100%);
+  transition:
+    transform 520ms var(--settle),
+    overlay 520ms allow-discrete,
+    display 520ms allow-discrete;
+}
+
+.menu[open] {
+  transform: none;
+}
+
+@starting-style {
+  .menu[open] {
+    transform: translateY(-100%);
+  }
+}
+
+.menu::backdrop {
+  background: transparent;
+}
+
+.menu li {
+  border-bottom: 1px solid var(--line);
+}
+
+.menu li a {
+  display: block;
+  padding-block: 0.5rem;
+  font-size: clamp(2.125rem, 10.5vw, 3.5rem);
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+}
+
+.menu[open] li a {
+  animation: rise 700ms calc(90ms + var(--i) * 55ms) var(--settle) backwards;
+}
+
+/* ---------- Sheets: every screenshot on the site ---------- */
+.stage {
+  position: relative;
+  overflow: hidden;
+  background: var(--stage, var(--bg-2));
+}
+
+.sheet {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius-m);
+  background: var(--plate);
+  outline: 1px solid var(--line);
+  outline-offset: -1px;
+}
+
+.sheet img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- Shared keyframes ---------- */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.75rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}

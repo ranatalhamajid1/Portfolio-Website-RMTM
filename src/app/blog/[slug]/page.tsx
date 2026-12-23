@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Contents } from "@/components/contents";
 import { JsonLd } from "@/components/json-ld";
-import { formatDate, getPost, posts } from "@/lib/posts";
+import { Page } from "@/components/page";
+import { PostList } from "@/components/post-list";
+import { getHeadings, getReadingTime } from "@/lib/content";
+import { formatDate, getPost, posts, type Post } from "@/lib/posts";
 import { person, site } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -30,13 +34,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BlogPost({ params }: Props) {
   const { slug } = await params;
-  const index = posts.findIndex((item) => item.slug === slug);
-  const post = posts[index];
-  const next = posts[(index + 1) % posts.length];
+  const post = getPost(slug) as Post;
   const { default: Body } = await import(`@/content/blog/${slug}.mdx`);
+  const [headings, minutes] = await Promise.all([getHeadings("blog", slug), getReadingTime(slug)]);
+  const related = post.related.map((item) => getPost(item) as Post);
 
   return (
-    <article className="shell pb-24 pt-12 sm:pt-20">
+    <Page>
+      <div className="progress" aria-hidden="true" />
       <JsonLd
         data={{
           "@type": "BlogPosting",
@@ -47,33 +52,35 @@ export default async function BlogPost({ params }: Props) {
           author: { "@type": "Person", "@id": person["@id"], name: person.name, url: person.url },
         }}
       />
-      <header className="max-w-[62rem]">
-        <h1 className="text-section sm:text-[clamp(2.75rem,1.2rem+4vw,5rem)]">{post.title}</h1>
-        <p className="mt-6 text-navy-soft">
-          Talha Majid, <time dateTime={post.date}>{formatDate(post.date)}</time>
-        </p>
-      </header>
-
-      <div className="grid-12 mt-12 sm:mt-16">
-        <div className="prose col-span-12 lg:col-span-10 lg:col-start-3">
-          <Body />
+      <article>
+        <header className="shell pt-10 sm:pt-16">
+          <h1 className="type-page max-w-[13em]">{post.title}</h1>
+          <p className="type-lead mt-7 max-w-[32em] text-ink-2">{post.description}</p>
+          <p className="mt-7">
+            Talha Majid, <time dateTime={post.date}>{formatDate(post.date)}</time>. {minutes}{" "}
+            {minutes === 1 ? "minute" : "minutes"} to read.
+          </p>
+        </header>
+        <div className="shell reading">
+          <Contents headings={headings} />
+          <div className="prose prose--post">
+            <Body />
+          </div>
         </div>
-      </div>
-
-      <nav
-        aria-label="More posts"
-        className="mt-20 grid gap-6 border-t border-line pt-8 sm:mt-28 md:grid-cols-[1fr_auto] md:items-baseline"
-      >
-        <p className="text-title font-bold tracking-tight">
-          Next:{" "}
-          <Link href={`/blog/${next.slug}`} className="link">
-            {next.title}
+      </article>
+      <section aria-labelledby="related-title" className="shell py-(--space-section)">
+        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+          <h2 id="related-title" className="type-section">
+            Read next
+          </h2>
+          <Link href="/blog" className="link inline-flex min-h-11 items-center font-semibold">
+            All posts
           </Link>
-        </p>
-        <Link href="/blog" className="link font-semibold">
-          All posts
-        </Link>
-      </nav>
-    </article>
+        </div>
+        <div className="mt-10">
+          <PostList posts={related} level="h3" />
+        </div>
+      </section>
+    </Page>
   );
 }

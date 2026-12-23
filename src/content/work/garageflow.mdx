@@ -1,0 +1,34 @@
+import jobCard from "@/assets/work/garageflow-job-card.webp";
+import parts from "@/assets/work/garageflow-parts.webp";
+
+## The problem
+
+Many repair workshops run on a paper register and WhatsApp messages. It works until two cars are promised to the same mechanic, or nobody remembers which parts went into which engine.
+
+## What I built
+
+GarageFlow puts the whole day in one place. A customer books online or walks in. The booking becomes a job card, and the job card moves through seven stages, from "Booked" to "Delivered".
+
+<Shot
+  src={jobCard}
+  alt="A job card for a Toyota Corolla with its seven stages, inspection notes, labour and parts."
+  caption="One job card. The mechanic, the notes, the labour and the parts are all on it."
+/>
+
+The customer gets a private link to approve the price before work starts. Parts used on a job leave the stock list, and the app warns when something runs low.
+
+<Shot
+  src={parts}
+  alt="Spare parts list with cost, selling price, amount on hand and low-stock warnings."
+  caption="Spare parts. All names and numbers in these pictures are made-up demo records."
+/>
+
+It works in English and Urdu, and prices are in Pakistani rupees.
+
+## One hard decision
+
+Computers are bad at decimals. Add enough prices like 0.10 and 0.20 and the total can be off by a tiny amount. On an invoice, a tiny amount is still wrong.
+
+So GarageFlow never stores a decimal price. Every amount is a whole number of paisa, and it only becomes rupees when it is shown on the screen.
+
+It means converting numbers in every form and every printout. In return, the invoice, the payment and the monthly report always agree.

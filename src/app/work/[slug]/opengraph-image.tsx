@@ -12,5 +12,5 @@ export function generateStaticParams() {
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const project = getProject((await params).slug);
   if (!project) return new Response("Not found", { status: 404 });
-  return ogImage(project.name, project.summary);
+  return ogImage("", project.name, project.summary);
 }

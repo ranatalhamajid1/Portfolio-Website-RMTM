@@ -1,0 +1,60 @@
+/* Two themes from one list. Light is paper and ultramarine ink; dark is midnight and violet. */
+:root {
+  color-scheme: light dark;
+
+  --bg: light-dark(#faf7ee, #0b0c15);
+  --bg-2: light-dark(#efeadd, #12131f);
+  --plate: light-dark(#ffffff, #1b1d2d);
+  --plate-edge: light-dark(#d8d2c2, #30334a);
+  --deep: light-dark(#191a26, #232046);
+  --deep-edge: light-dark(#05060d, #14122c);
+  --on-deep: #f3f1fa;
+  --on-deep-2: light-dark(#a6a7bb, #b3aede);
+  --ink: light-dark(#15161f, #f1f0f7);
+  --ink-2: light-dark(#53535f, #a9a8bd);
+  --ink-3: light-dark(#6f6e79, #85849b);
+  --line: light-dark(#15161f24, #f1f0f724);
+  --accent: light-dark(#2a34d6, #a08fff);
+  --accent-edge: light-dark(#161d8f, #6a58d6);
+  --on-accent: light-dark(#ffffff, #0b0c15);
+  /* The one full-colour section. */
+  --flood: light-dark(#2a34d6, #1c1840);
+  --flood-2: light-dark(#4049e4, #2b2560);
+  --on-flood: #ffffff;
+  --on-flood-2: light-dark(#dcdefc, #bdb5ee);
+
+  --radius-s: 3px;
+  --radius-m: 8px;
+  --space-section: clamp(6rem, 4rem + 9vw, 13rem);
+
+  /* Everything moves like a sheet: it lifts, slides, then settles. */
+  --settle: cubic-bezier(0.16, 1, 0.3, 1);
+  --slide: cubic-bezier(0.65, 0, 0.25, 1);
+  --fast: 180ms;
+  --medium: 420ms;
+  --slow: 900ms;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --color-plate: var(--plate);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+
+  --font-sans: var(--font-mona), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}

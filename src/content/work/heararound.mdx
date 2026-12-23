@@ -1,0 +1,25 @@
+## The problem
+
+A doorbell, a crying baby, a car horn: hearing people react to these without thinking. For someone who is deaf or hard of hearing, each one can be missed. A flashing doorbell helps, but only with the doorbell.
+
+## What we are building
+
+HearAround is an Android app that listens for a short list of important sounds. When it hears one, it shows the name of the sound in large letters and vibrates. Each sound has its own vibration, so you can tell them apart without looking.
+
+It is my final year project at UET Taxila, built by a team of three. I lead the Android architecture, the listening service, running the sound model on the phone, the privacy and security review, and testing.
+
+Most sound collections come from other countries. We are also planning recordings from Pakistani homes and streets, made with consent, to see if the app gets better with local sounds.
+
+## One hard decision
+
+The model gives a new guess about twice a second, and some guesses are wrong. An app that vibrates for nothing gets switched off after a day.
+
+So one guess is never an alert. A sound has to show up in most of the last few guesses, for example two out of three. After an alert, the same sound stays quiet for a while.
+
+It makes the app a moment slower. We think that is a fair price for an alert you can trust.
+
+The sound never leaves the phone. It is checked there and thrown away.
+
+## What comes next
+
+The first working version, with basic alerts, is planned for January 2027. The full app and tests on real phones follow by June 2027. It is a helper, not a medical device or an emergency alarm.

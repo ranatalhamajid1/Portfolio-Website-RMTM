@@ -4,9 +4,31 @@ export const site = {
   fullName: "Rana Muhammad Talha Majid",
   title: "Talha Majid | Full-Stack Developer",
   description:
-    "I'm Talha Majid, a full-stack developer in Pakistan. I build secure web apps with React, Next.js and Node.js. Available for freelance, full-time and remote work.",
+    "I'm Talha Majid, a full-stack developer in Pakistan. I build web apps and Shopify stores, edit video, run Meta ads and automate work with AI.",
   email: "talhamajid404@gmail.com",
 };
+
+export const availability = "Available for freelance, full-time and remote work.";
+
+/** The one resume that is linked. Replace the file to update it. */
+export const resume = "/Assets/cvs/Talha-Majid-Resume.pdf";
+
+export const pages = [
+  { href: "/work", label: "Work" },
+  { href: "/about", label: "About" },
+  { href: "/blog", label: "Blog" },
+  { href: "/contact", label: "Contact" },
+];
+
+/** What the header, the menu and the footer show. */
+export const navigation = [
+  { href: "/work", label: "Work" },
+  { href: "/#skills", label: "Skills" },
+  { href: "/about", label: "About" },
+  { href: "/#proof", label: "Proof" },
+  { href: "/blog", label: "Blog" },
+  { href: "/contact", label: "Contact" },
+];
 
 export const contactLinks = [
   { label: "Email", href: `mailto:${site.email}`, detail: site.email },
@@ -35,7 +57,17 @@ export const person = {
   jobTitle: "Full-stack developer",
   address: { "@type": "PostalAddress", addressCountry: "PK" },
   worksFor: { "@type": "Organization", name: "NexaGrowth", url: "https://nexagrowth.xyz" },
-  knowsAbout: ["React", "Next.js", "Node.js", "Web application security", "Shopify"],
+  knowsAbout: [
+    "React",
+    "Next.js",
+    "Node.js",
+    "Web application security",
+    "Shopify",
+    "Meta ads",
+    "Video editing",
+    "Prompt engineering",
+    "Automation",
+  ],
   sameAs: contactLinks
     .filter(({ label }) => !["Email", "WhatsApp"].includes(label))
     .map(({ href }) => href),

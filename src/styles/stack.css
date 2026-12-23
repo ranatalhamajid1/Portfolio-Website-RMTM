@@ -1,0 +1,256 @@
+/* The app, taken apart: four sheets drawn in CSS 3D, no WebGL.
+   --open says how far apart they are, --turn and --tilt how the scene stands. */
+.stack {
+  --open: 1;
+  --gap: calc(var(--w) * var(--spread, 0.125) * var(--open));
+  --turn: -40deg;
+  --tilt: 56deg;
+  position: relative;
+  width: calc(var(--w) * 1.17);
+  height: calc(var(--w) * 0.96);
+  font-size: calc(var(--w) / 64);
+}
+
+.stack-scene {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--w);
+  height: calc(var(--w) * 0.625);
+  /* Lower the base as the sheets part, so the middle stays put. */
+  transform: translate(-50%, -50%) translateY(calc(var(--gap) * 1.24)) rotateX(var(--tilt))
+    rotateZ(var(--turn));
+  transform-style: preserve-3d;
+}
+
+.layer {
+  --edge: var(--plate-edge);
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  border-radius: 0.9em;
+  transform: translateZ(calc(var(--i) * var(--gap)));
+  will-change: transform;
+}
+
+.stack[data-active] .layer {
+  transition:
+    transform 900ms var(--settle),
+    opacity 500ms ease-out;
+}
+
+/* Thickness: the edge colour repeated straight down on the screen. */
+.layer::before {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    0.16em 0.19em 0 var(--edge),
+    0.32em 0.38em 0 var(--edge),
+    0.48em 0.57em 0 var(--edge),
+    0.64em 0.77em 0 var(--edge),
+    0.8em 0.96em 0 var(--edge),
+    0.96em 1.15em 0 var(--edge);
+  content: "";
+}
+
+.layer-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--plate);
+  color: var(--ink);
+}
+
+.layer-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.layer--logic .layer-face {
+  background: var(--bg-2);
+}
+
+.layer--security {
+  --edge: var(--accent-edge);
+}
+
+.layer--security .layer-face {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.layer--data {
+  --edge: var(--deep-edge);
+}
+
+.layer--data .layer-face {
+  background: var(--deep);
+  color: var(--on-deep);
+}
+
+.layer pre,
+.layer table {
+  width: 100%;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 1.95em;
+  line-height: 1.62;
+  letter-spacing: -0.02em;
+}
+
+.layer pre {
+  padding: 1.5em 1.7em;
+}
+
+.layer pre i {
+  font-style: normal;
+  opacity: 0.55;
+}
+
+.layer pre b {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.layer--security pre b {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 0.12em;
+  text-underline-offset: 0.25em;
+}
+
+.layer--security pre {
+  font-size: 2.45em;
+}
+
+.layer table {
+  height: 100%;
+  border-collapse: collapse;
+}
+
+.layer td,
+.layer th {
+  border-bottom: 1px solid #ffffff26;
+  padding-inline: 1.3em 0;
+  text-align: left;
+}
+
+.layer th {
+  color: var(--on-deep-2);
+  font-weight: 400;
+}
+
+.layer tr.hit td {
+  background: #ffffff1c;
+}
+
+/* Names that stand next to the right-hand corner of each sheet. */
+.stack-names {
+  position: absolute;
+  top: calc(50% - var(--w) * 0.045);
+  left: calc(50% + var(--w) * 0.6);
+  font-size: 1rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.stack-names li {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  transform: translateY(calc(-50% + var(--gap) * (1.24 - 0.829 * var(--i))));
+}
+
+.stack-names li::before {
+  width: 1.75rem;
+  height: 1px;
+  background: currentColor;
+  content: "";
+  opacity: 0.45;
+}
+
+/* One sheet pulled out, the others step back. */
+.stack[data-active] .layer {
+  opacity: 0.13;
+}
+
+/* Text on a sheet that steps back would only be noise. */
+.layer :is(pre, table) {
+  transition: opacity 400ms ease-out;
+}
+
+.stack[data-active]:not([data-active="2"]) .layer--logic pre,
+.stack[data-active]:not([data-active="1"]) .layer--security pre,
+.stack[data-active]:not([data-active="0"]) .layer--data table {
+  opacity: 0;
+}
+
+.stack[data-active="3"] .layer--interface,
+.stack[data-active="2"] .layer--logic,
+.stack[data-active="1"] .layer--security,
+.stack[data-active="0"] .layer--data {
+  opacity: 1;
+  transform: translateZ(calc(var(--i) * var(--gap))) translate3d(0, 24%, 0);
+}
+
+/* Only transforms move here, so the browser never lays out or paints again. */
+@media (prefers-reduced-motion: no-preference) {
+  .stack--enter .layer {
+    animation: sheet-lift 1500ms 80ms var(--settle) backwards;
+  }
+}
+
+@keyframes sheet-lift {
+  from {
+    transform: translateZ(calc((var(--i) * 0.1 + 1.1) * var(--gap)));
+  }
+}
+
+/* Scrolling away from the hero pulls the sheets further apart. The browser
+   runs this itself, without JavaScript. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .stack--enter .stack-scene,
+    .stack--enter .stack-names li {
+      animation: open-down linear both;
+      animation-timeline: scroll();
+      animation-range: 0 100svh;
+      will-change: transform;
+    }
+
+    .stack--enter .stack-names li {
+      animation-name: open-names;
+    }
+
+    .stack--enter .layer {
+      animation:
+        sheet-lift 1500ms 80ms var(--settle) backwards,
+        open-up linear both;
+      animation-timeline: auto, scroll();
+      animation-range: normal, 0 100svh;
+    }
+  }
+}
+
+@keyframes open-up {
+  to {
+    translate: 0 0 calc(var(--i) * var(--gap) * 1.1);
+  }
+}
+
+@keyframes open-down {
+  to {
+    translate: 0 calc(var(--gap) * 1.364);
+  }
+}
+
+@keyframes open-names {
+  to {
+    translate: 0 calc(var(--gap) * 1.1 * (1.24 - 0.829 * var(--i)));
+  }
+}

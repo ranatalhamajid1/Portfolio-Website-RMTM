@@ -1,0 +1,25 @@
+import editor from "@/assets/work/docly-editor.webp";
+
+## The problem
+
+Docly started as a take-home assignment: build a small version of Google Docs. The hard part was the time limit. A document editor can grow forever, so I had to choose what really matters.
+
+## What I built
+
+You log in, write, and share a document with someone by their email. Text and markdown files can be imported and turn into normal documents, with their headings and lists in place.
+
+<Shot
+  src={editor}
+  alt="The Docly editor with a checklist, a small toolbar and a note that says unsaved changes."
+  caption="The editor. The note at the top always says if your work is saved."
+/>
+
+The editor saves by itself five seconds after you stop typing. The person who owns a document can rename, delete and share it. The people it is shared with can read and edit it, nothing more.
+
+## One hard decision
+
+It would have been easy to hide the Delete button from people who should not use it, and stop there. But hiding a button protects nothing. Anyone can still send the request.
+
+So the browser decides nothing. On every request, the server checks who owns the document and who it was shared with.
+
+Login is simple on purpose, because the assignment asked for test users only. The project notes say so, and list what has to change before real people use it.

@@ -1,16 +1,16 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import { DOT, LEFT_BRACE, RIGHT_BRACE, SHACKLE, STROKE, VIEW } from "@/lib/padlock-geometry";
 
 export const ogSize = { width: 1200, height: 630 };
 
 const font = (weight: number) =>
-  readFile(join(process.cwd(), `src/assets/fonts/archivo-${weight}.woff`));
+  readFile(join(process.cwd(), `src/assets/fonts/mona-sans-${weight}.woff`));
 
-/** The picture shown when a page is shared: the title next to the logo. */
-export async function ogImage(title: string, text: string) {
-  const [medium, bold] = await Promise.all([font(500), font(700)]);
+/** The picture shown when a page is shared: a thin surface, a solid base. */
+export async function ogImage(surface: string, base: string, text: string) {
+  const [light, regular, heavy] = await Promise.all([font(300), font(400), font(800)]);
+  const longest = Math.max(surface.length, base.length);
   return new ImageResponse(
     (
       <div
@@ -18,51 +18,53 @@ export async function ogImage(title: string, text: string) {
           width: "100%",
           height: "100%",
           display: "flex",
-          alignItems: "center",
+          flexDirection: "column",
           justifyContent: "space-between",
-          padding: 72,
-          background: "#e5a02f",
-          color: "#14213d",
-          fontFamily: "Archivo",
+          background: "#faf7ee",
+          color: "#15161f",
+          fontFamily: "Mona Sans",
         }}
       >
-        <div style={{ display: "flex", flexDirection: "column", width: 730 }}>
+        <div style={{ height: 6, background: "#2a34d6" }} />
+        <div style={{ display: "flex", flexDirection: "column", padding: "0 70px" }}>
           <div
             style={{
-              fontSize: title.length > 34 ? 72 : 92,
-              fontWeight: 700,
+              display: "flex",
+              flexDirection: "column",
+              fontSize: longest > 26 ? 80 : 108,
               lineHeight: 1,
-              letterSpacing: "-0.035em",
+              letterSpacing: "-0.05em",
             }}
           >
-            {title}
+            {surface && <div style={{ fontWeight: 300 }}>{surface}</div>}
+            <div style={{ fontWeight: 800 }}>{base}</div>
           </div>
-          <div style={{ marginTop: 32, fontSize: 32, fontWeight: 500, lineHeight: 1.35 }}>
+          <div style={{ marginTop: 34, fontSize: 32, fontWeight: 400, lineHeight: 1.35 }}>
             {text}
           </div>
         </div>
-        <svg
-          width={270}
-          height={313}
-          viewBox={`0 0 ${VIEW.width} ${VIEW.height}`}
-          fill="none"
-          stroke="#14213d"
-          strokeWidth={STROKE}
-          strokeLinecap="round"
-          strokeLinejoin="round"
+        <div
+          style={{
+            height: 96,
+            display: "flex",
+            alignItems: "center",
+            padding: "0 70px",
+            background: "#2a34d6",
+            color: "#fff",
+            fontSize: 30,
+            fontWeight: 400,
+          }}
         >
-          <path d={SHACKLE} />
-          <path d={LEFT_BRACE} />
-          <path d={RIGHT_BRACE} />
-          <circle cx={DOT.x} cy={DOT.y} r={DOT.r} fill="#fff7e6" stroke="none" />
-        </svg>
+          talhamajid.me
+        </div>
       </div>
     ),
     {
       ...ogSize,
       fonts: [
-        { name: "Archivo", data: medium, weight: 500 },
-        { name: "Archivo", data: bold, weight: 700 },
+        { name: "Mona Sans", data: light, weight: 300 },
+        { name: "Mona Sans", data: regular, weight: 400 },
+        { name: "Mona Sans", data: heavy, weight: 800 },
       ],
     },
   );
