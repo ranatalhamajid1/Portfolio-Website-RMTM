@@ -1,0 +1,27 @@
+import scan from "@/assets/work/security-hub-scan.webp";
+
+## The problem
+
+Security scanners print long lists. A developer sees two hundred lines, closes the tab and ships anyway. I wanted a result you understand in one look.
+
+## What I built
+
+You paste the address of a public GitHub or GitLab repo. The app reads its files and draws them as a suitcase in an airport X-ray. A red frame goes round each thing that should not be there.
+
+It looks for keys and passwords left in the code, packages with known holes, unsafe code and weak build pipelines. Every finding says where it is, why it matters and how to fix it.
+
+<Shot
+  src={scan}
+  alt="A finished scan with a suitcase, a red stop banner and a list of findings from critical to medium."
+  caption="A real scan of the first version of this same app. It found seven serious things."
+/>
+
+The same scanner runs from the command line and in GitHub Actions, so it can stop a bad change before it ships.
+
+## One hard decision
+
+It would be easy to show a green "Clear" whenever nothing was found. But sometimes a check cannot run at all, because a service is down or a file cannot be read. No result is not a good result.
+
+So a check that could not run is shown as "Not checked", never as "Clear". The page looks less perfect, and it tells the truth.
+
+It also has limits, and it says so. It reads the newest version of each file, so a key that was deleted in an earlier commit is not found.

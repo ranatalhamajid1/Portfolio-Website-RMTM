@@ -1,11 +1,12 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
-import timetable from "@/assets/work/unimate-timetable.webp";
+import academics from "@/assets/work/unimate-academics.webp";
 import expenses from "@/assets/work/unimate-expenses.webp";
-import transactions from "@/assets/work/securebank-transactions.webp";
+import account from "@/assets/work/securebank-dashboard.webp";
+import scan from "@/assets/work/security-hub-scan.webp";
 import jobCard from "@/assets/work/garageflow-job-card.webp";
-import parts from "@/assets/work/garageflow-parts.webp";
-import editor from "@/assets/work/docly-editor.webp";
+import overview from "@/assets/work/garageflow-overview.webp";
+import replay from "@/assets/work/docly-replay.webp";
 import tools from "@/assets/work/spectraops-tools.webp";
 import { ProjectSheet } from "@/components/project-sheet";
 import { getProject, type Project } from "@/lib/projects";
@@ -83,6 +84,7 @@ function Words({
 export function SelectedWork() {
   const unimate = find("unimate");
   const bank = find("securebank");
+  const hub = find("security-hub");
   const hear = find("heararound");
   const docly = find("docly");
   const garage = find("garageflow");
@@ -103,7 +105,7 @@ export function SelectedWork() {
         <li className="work-unimate">
           <Stage project={unimate} className="stage-unimate">
             <Sheet src={expenses} className="back back-right" sizes="(min-width: 48rem) 45vw, 70vw" />
-            <Sheet src={timetable} className="back back-left" sizes="(min-width: 48rem) 45vw, 70vw" />
+            <Sheet src={academics} className="back back-left" sizes="(min-width: 48rem) 45vw, 70vw" />
             <ProjectSheet project={unimate} className="front" sizes="(min-width: 48rem) 62vw, 88vw" />
           </Stage>
           <Words project={unimate} className="shell words-split" />
@@ -112,9 +114,17 @@ export function SelectedWork() {
         <li className="work-bank shell">
           <Stage project={bank} className="stage-bank">
             <ProjectSheet project={bank} className="front" sizes="(min-width: 64rem) 58vw, 88vw" />
-            <Sheet src={transactions} className="over" sizes="(min-width: 64rem) 34vw, 60vw" />
+            <Sheet src={account} className="lap" sizes="(min-width: 64rem) 34vw, 60vw" />
           </Stage>
           <Words project={bank} />
+        </li>
+
+        <li className="work-bank work-hub shell">
+          <Stage project={hub} className="stage-bank">
+            <ProjectSheet project={hub} className="front" sizes="(min-width: 64rem) 58vw, 88vw" />
+            <Sheet src={scan} className="lap" sizes="(min-width: 64rem) 34vw, 60vw" />
+          </Stage>
+          <Words project={hub} />
         </li>
 
         <li className="work-hear">
@@ -129,7 +139,7 @@ export function SelectedWork() {
         <li className="work-garage">
           <Words project={garage} />
           <Stage project={garage} className="stage-garage">
-            <Sheet src={parts} className="back" sizes="(min-width: 64rem) 50vw, 80vw" />
+            <Sheet src={overview} className="back" sizes="(min-width: 64rem) 50vw, 80vw" />
             <Sheet src={jobCard} className="middle" sizes="(min-width: 64rem) 50vw, 80vw" />
             <ProjectSheet project={garage} className="front" sizes="(min-width: 64rem) 54vw, 88vw" />
           </Stage>
@@ -139,7 +149,7 @@ export function SelectedWork() {
           <Words project={docly} className="words-split" />
           <Stage project={docly} className="stage-docly">
             <ProjectSheet project={docly} className="front" sizes="(min-width: 64rem) 52vw, 88vw" />
-            <Sheet src={editor} className="over" sizes="(min-width: 64rem) 48vw, 80vw" />
+            <Sheet src={replay} className="lap" sizes="(min-width: 64rem) 48vw, 80vw" />
           </Stage>
         </li>
 

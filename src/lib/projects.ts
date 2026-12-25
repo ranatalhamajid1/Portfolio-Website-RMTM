@@ -1,8 +1,9 @@
 import type { StaticImageData } from "next/image";
-import unimate from "@/assets/work/unimate-overview.webp";
-import securebank from "@/assets/work/securebank-dashboard.webp";
-import docly from "@/assets/work/docly-documents.webp";
-import garageflow from "@/assets/work/garageflow-overview.webp";
+import unimate from "@/assets/work/unimate-timetable.webp";
+import securebank from "@/assets/work/securebank-home.webp";
+import docly from "@/assets/work/docly-home.webp";
+import garageflow from "@/assets/work/garageflow-workshop.webp";
+import securityHub from "@/assets/work/security-hub-home.webp";
 import heararound from "@/assets/work/heararound-concept.webp";
 import spectraops from "@/assets/work/spectraops-home.webp";
 
@@ -40,11 +41,11 @@ export const projects: Project[] = [
     part: "Everything: design, front end, server and database.",
     image: unimate,
     imageAlt:
-      "UniMate overview page with GPA, attendance, an assignment due today and the day's classes.",
+      "UniMate weekly timetable, with every course in its own colour from Monday to Friday.",
     tone: "light-dark(#dcdcf6, #1d1c3a)",
     stack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Google Gemini"],
     layers: {
-      interface: "Overview, weekly timetable, grades, attendance and spending in one layout.",
+      interface: "Today, timetable, grades, attendance and spending. A course keeps its colour everywhere.",
       logic: "Finds clashing classes, works out GPA and shows how many classes can still be missed.",
       security: "Every query is tied to the logged-in student. The assistant has a request limit.",
       data: "PostgreSQL through Prisma, with one owner for every record.",
@@ -55,24 +56,48 @@ export const projects: Project[] = [
   {
     slug: "securebank",
     name: "SecureBank",
-    kind: "Demo banking app, not a real bank",
+    kind: "Demo bank with play money",
     summary:
-      "A demo bank, not a real one, with two-factor login, money transfers and an admin dashboard.",
+      "A demo bank you are welcome to attack. Try to break in from the front page and watch the server refuse.",
     description:
-      "How I built SecureBank, a demo banking app with two-factor login, safe transfers and an admin dashboard.",
+      "How I built SecureBank, a demo bank with play money, safe transfers and a front page you can attack.",
     part: "Everything: design, front end, server and database.",
     image: securebank,
-    imageAlt: "SecureBank dashboard with a bank card, a spending chart and recent transfers.",
-    tone: "light-dark(#bccbe8, #2b3a5e)",
-    stack: ["React", "Node.js", "Express", "MongoDB", "Docker"],
+    imageAlt:
+      "SecureBank front page: a demo bank you are welcome to attack, with four attacks to try and a banknote pattern.",
+    tone: "light-dark(#bcd9d3, #1c4a4f)",
+    stack: ["React", "Node.js", "Express", "MongoDB", "Motion"],
     layers: {
-      interface: "Dashboard, transfer history, virtual cards and a separate admin view.",
+      interface: "Account, activity, virtual cards and an admin view, drawn like a banknote.",
       logic: "Each transfer carries its own ID, so the same request never moves money twice.",
       security: "Short login passes, an optional authenticator app and a PIN for every transfer.",
       data: "MongoDB transactions: both sides of a transfer are saved, or neither is.",
     },
     live: "https://securebank-web-qvwd.onrender.com",
     code: "https://github.com/ranatalhamajid1/secure-banking-lab",
+  },
+  {
+    slug: "security-hub",
+    name: "Security Hub",
+    kind: "Security scanner for code",
+    summary:
+      "Puts a public code repo through an airport X-ray and marks leaked keys, risky packages and unsafe code.",
+    description:
+      "How I built Security Hub, a scanner that finds leaked keys, risky packages and unsafe code in a public repo.",
+    part: "Everything: design, front end, server and the scanner.",
+    image: securityHub,
+    imageAlt:
+      "Security Hub front page: a repo drawn as a suitcase in an airport X-ray, next to a box for a repo address.",
+    tone: "light-dark(#cdd8f4, #23315f)",
+    stack: ["React", "TypeScript", "Node.js", "Express", "SQLite"],
+    layers: {
+      interface: "A suitcase drawn from the repo's own files, with a red frame round each problem.",
+      logic: "Looks for keys, known holes in packages, unsafe code and weak build pipelines.",
+      security: "Code is read in memory and never run. Keys are masked before a result is saved.",
+      data: "SQLite. Each scan belongs to one person, and a new scan shows what changed.",
+    },
+    live: "https://security-hub-tqy6.onrender.com",
+    code: "https://github.com/ranatalhamajid1/ai-devsecops-security-hub",
   },
   {
     slug: "heararound",
@@ -100,7 +125,7 @@ export const projects: Project[] = [
   {
     slug: "garageflow",
     name: "GarageFlow",
-    kind: "Workshop management app, shown with demo data",
+    kind: "Workshop app, shown with sample data",
     summary:
       "Runs a car and motorcycle workshop: bookings, job cards, spare parts, invoices and payments in rupees.",
     description:
@@ -108,59 +133,65 @@ export const projects: Project[] = [
     part: "Everything: design, front end, server and database.",
     image: garageflow,
     imageAlt:
-      "GarageFlow overview with today's bookings, vehicles in repair, payments and low-stock warnings.",
-    tone: "light-dark(#f3d9c8, #3a2118)",
+      "Customer page of GarageFlow: pick what your car is doing and a drawn four-cylinder engine shows the fault.",
+    tone: "light-dark(#c6d7ef, #143b78)",
     stack: ["React", "TypeScript", "Express", "SQLite"],
     layers: {
-      interface: "Staff screens, a public booking page and printable job cards, in English and Urdu.",
+      interface: "A customer page with a working engine drawing, and staff screens in English and Urdu.",
       logic: "Stops two bookings for one mechanic at the same time. Moves a job through seven stages.",
       security: "Four staff roles with different rights. Customers approve quotes by a private link that expires.",
       data: "SQLite with prices in whole paisa, and stock that cannot go below zero.",
     },
+    live: "https://al-wahab-workshop.onrender.com/workshop",
     code: "https://github.com/ranatalhamajid1/garageflow-al-wahab",
-    liveNote: "There is no public live version yet. The pictures show made-up demo records.",
+    liveNote:
+      "The live version is a preview with made-up records. Bookings made there do not reach the workshop.",
   },
   {
     slug: "docly",
     name: "Docly",
-    kind: "Take-home assignment",
+    kind: "Shared writing app",
     summary:
-      "A small shared document editor. Write, import a file, and share it with someone by email.",
+      "Write on the same page as someone else, each in your own colour. Then replay it to see who wrote what.",
     description:
-      "How I built Docly, a shared document editor with autosave, file import and sharing, as a take-home assignment.",
+      "How I built Docly, where people write on one page together and can replay how it was written.",
     part: "Everything: design, front end, server and database.",
     image: docly,
-    imageAlt: "Docly start page with five documents and buttons to import a file or start a new one.",
-    tone: "light-dark(#d9d6fa, #232050)",
-    stack: ["React", "TipTap", "Node.js", "Express", "SQLite"],
+    imageAlt:
+      "Docly front page: the words two people can write on the same page, being corrected by a red and blue pencil.",
+    tone: "light-dark(#f4c3b8, #54303b)",
+    stack: ["React", "Tiptap", "Yjs", "Node.js", "Express", "SQLite"],
     layers: {
-      interface: "Your documents, the ones shared with you, and an editor that saves itself.",
-      logic: "Turns text and markdown files into documents, and refuses files it cannot read.",
-      security: "The server checks on every request who may open, edit or delete a document.",
-      data: "SQLite. The same person cannot be added to a document twice.",
+      interface: "One page, a colour for each writer, and a slider that plays the writing back.",
+      logic: "Changes from two people are merged, even when one of them was offline.",
+      security: "The server checks every change. Someone who may only read cannot edit.",
+      data: "SQLite. Every change is kept with its writer and its time.",
     },
+    live: "https://docly-sable.vercel.app",
     code: "https://github.com/ranatalhamajid1/docly",
-    liveNote: "The online demo is switched off. These screenshots come from the app running locally.",
   },
   {
     slug: "spectraops",
     name: "SpectraOps",
     kind: "Practice project",
-    summary: "A practice project: a cybersecurity company website with an admin panel behind it.",
+    summary:
+      "A security company website drawn as a lock. Enter a domain and 15 real checks show which pins are missing.",
     description:
-      "How I built SpectraOps, a practice cybersecurity website with security tools and an admin panel.",
-    part: "My own practice project: the public site and the admin panel.",
+      "How I built SpectraOps, a practice security website that checks your own site and shows what is missing.",
+    part: "My own practice project: the public site, the tools and the staff area.",
     image: spectraops,
-    imageAlt: "SpectraOps home page with a large headline about security partners.",
-    tone: "light-dark(#e3f0a6, #2c3311)",
+    imageAlt:
+      "SpectraOps front page: your website is a lock, are its pins missing, above a row of lock pins.",
+    tone: "light-dark(#f6d58c, #40310f)",
     stack: ["React", "TypeScript", "Node.js", "Express", "SQLite"],
     layers: {
-      interface: "A public site with service pages, a blog and a page of small security tools.",
-      logic: "Enquiries, job applications and orders go from the site into the admin panel.",
-      security: "Admin login with an optional second step, and a limit on repeated attempts.",
-      data: "SQLite: one file next to the app, simple to run and back up.",
+      interface: "A lock cut open that you can pick, 20 small tools and a staff area.",
+      logic: "15 checks on a domain, from its certificate to its email protection.",
+      security: "The tools refuse private and local addresses. Staff can turn on two-step sign-in.",
+      data: "SQLite for enquiries, orders and articles. What you type into a tool is not stored.",
     },
     live: "https://spectraops-website-sj5t.onrender.com",
+    code: "https://github.com/ranatalhamajid1/Spectraops-website",
   },
 ];
 

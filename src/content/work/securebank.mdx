@@ -1,3 +1,4 @@
+import account from "@/assets/work/securebank-dashboard.webp";
 import transactions from "@/assets/work/securebank-transactions.webp";
 import admin from "@/assets/work/securebank-admin.webp";
 
@@ -7,13 +8,21 @@ I wanted to practise the parts of a banking app that hurt most when they go wron
 
 ## What I built
 
-Customers can sign up, send money to each other, manage a virtual card and see their history. Admins get a separate dashboard for users and transfers.
+The front page invites you to attack it. Pick an attack and your browser sends the real request to the site's own server, which stamps its answer on a banknote.
+
+Behind that is a working bank with play money. Customers can sign up, send money to each other, manage a virtual card and see their history. Admins get a separate view of accounts, transfers and the audit log.
+
+<Shot
+  src={account}
+  alt="Account page with the balance on a banknote, a form to send money and the latest activity."
+  caption="The account page. The pattern on a receipt is drawn from its own hash, so a changed receipt looks different."
+/>
 
 Logging in gives the browser a short pass that lasts 15 minutes and a longer one that renews it. Both sit in cookies that page scripts cannot read. Customers can add a second login step with an authenticator app, and every transfer needs a PIN.
 
 <Shot
   src={transactions}
-  alt="Transactions page listing money sent to and received from a demo friend."
+  alt="Activity page listing money sent to and received from a sample customer."
   caption="Transfer history. Each transfer has its own receipt."
 />
 
@@ -27,6 +36,6 @@ This makes the code longer, and the database needs a setup that supports transac
 
 <Shot
   src={admin}
-  alt="Admin dashboard with totals for users, cards and transfers, and a list of alerts."
-  caption="The admin dashboard. All names and amounts here are test data."
+  alt="Admin page with totals for accounts, transfers and cards, and the audit log."
+  caption="The admin page. All names and amounts here are test data."
 />

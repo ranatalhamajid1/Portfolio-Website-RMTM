@@ -1,5 +1,5 @@
 import Image from "next/image";
-import screen from "@/assets/work/unimate-overview.webp";
+import screen from "@/assets/work/unimate-timetable.webp";
 
 export const layerNames = ["Data", "Security", "Logic", "Interface"] as const;
 

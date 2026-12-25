@@ -2,21 +2,25 @@ import tools from "@/assets/work/spectraops-tools.webp";
 
 ## The problem
 
-A company website often starts as a few pages and then grows. Enquiries, job applications and orders pile up in an inbox. I wanted to practise building both sides: the public site, and the panel the team uses behind it.
+Most security websites only talk about security. I wanted one that checks the visitor's own site first.
+
+There was a second reason. A company website often starts as a few pages and then grows. Enquiries, job applications and orders pile up in an inbox. I wanted to practise building both sides: the public site, and the panel the team uses behind it.
 
 SpectraOps is a practice project. The company and its services are examples.
 
 ## What I built
 
-The public side has service pages, a blog and a contact form. There is also a page of small security tools, such as a password check and a security header check.
+The home page is a lock, cut open. Move the mouse and you pick it. Enter a domain and the server runs 15 real checks. Every protection the site does not have falls out of the lock, with an explanation and a fix.
+
+There are also service pages, articles, a contact form and 20 small tools, such as a password check and a security header check.
 
 <Shot
   src={tools}
-  alt="Security tools page with a list of tools and a form to run one."
+  alt="Free security tools page with a row of lock pins, a list of tools and a password check."
   caption="The tools page. Each tool runs from the same simple form."
 />
 
-The private side is an admin panel for enquiries, job applications, orders and visitor numbers. It supports a second login step, and it blocks repeated login attempts for 15 minutes.
+The private side is a staff area for enquiries, orders, job applications and articles. Each role sees only its own part. It supports a second login step and limits repeated attempts.
 
 ## One hard decision
 

@@ -624,12 +624,24 @@
   left: 7%;
 }
 
-.stage-bank .over {
+.stage-bank .lap {
   --from-x: 26%;
   --from-y: 34%;
   bottom: -9%;
   left: -7%;
   width: 66%;
+}
+
+/* Security Hub: the same pair as SecureBank, seen from the other side. */
+.work-hub .stage-bank .front {
+  right: 7%;
+  left: -22%;
+}
+
+.work-hub .stage-bank .lap {
+  --from-x: -26%;
+  right: -7%;
+  left: auto;
 }
 
 /* HearAround: its own dark green band, in both themes. */
@@ -683,7 +695,7 @@
   width: 104%;
 }
 
-.stage-docly .over {
+.stage-docly .lap {
   --from-y: 22%;
   bottom: -8%;
   left: 24%;
@@ -780,10 +792,28 @@
     left: 15%;
   }
 
-  .stage-bank .over {
+  .stage-bank .lap {
     bottom: -7%;
     left: -5%;
     width: 52%;
+  }
+
+  .work-hub {
+    grid-template-columns: 1fr 2fr;
+  }
+
+  .work-hub .stage-bank {
+    order: 2;
+  }
+
+  .work-hub .stage-bank .front {
+    right: 15%;
+    left: -9%;
+  }
+
+  .work-hub .stage-bank .lap {
+    right: -5%;
+    left: auto;
   }
 
   .work-hear > div {
@@ -814,7 +844,7 @@
     width: 56%;
   }
 
-  .stage-docly .over {
+  .stage-docly .lap {
     bottom: -21%;
     left: 45%;
     width: 50%;
@@ -868,7 +898,7 @@
     translate: 0 -2%;
   }
 
-  .stage-bank:hover .over {
+  .stage-bank:hover .lap {
     translate: -3% -5%;
   }
 
@@ -884,7 +914,7 @@
     translate: -2% -2%;
   }
 
-  .stage-docly:hover .over {
+  .stage-docly:hover .lap {
     translate: 2% -4%;
   }
 

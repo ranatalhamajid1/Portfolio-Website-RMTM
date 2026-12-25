@@ -4,7 +4,7 @@ import { WorkIndex } from "@/components/work-index";
 import { moreWork, projects } from "@/lib/projects";
 
 const description =
-  "Projects I designed and built: a student planner, a demo bank, a workshop app, an app for deaf people and more.";
+  "Projects I designed and built: a student planner, a demo bank, a security scanner, a workshop app, an app for deaf people and more.";
 
 export const metadata: Metadata = {
   title: "Work",
@@ -19,7 +19,7 @@ export default function Work() {
       <div className="shell pt-10 sm:pt-16">
         <h1 className="type-giant thin">Work</h1>
         <p className="type-lead mt-6 max-w-[32em] text-ink-2">
-          Six projects, each with the problem, one hard decision and what sits on every layer.
+          Seven projects, each with the problem, one hard decision and what sits on every layer.
         </p>
       </div>
       <WorkIndex projects={projects} />

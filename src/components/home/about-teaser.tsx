@@ -7,12 +7,13 @@ export function AboutTeaser() {
     <section aria-labelledby="about-title" className="shell pt-(--space-section)">
       <div className="grid-12 items-center gap-y-8">
         <div className="col-span-12 lg:col-span-3">
-          <Image
-            src={portrait}
-            alt="Talha Majid, looking at the camera."
-            sizes="(min-width: 64rem) 22vw, 10rem"
-            className="w-40 rounded-(--radius-m) lg:w-full"
-          />
+          <div className="portrait w-40 lg:w-full">
+            <Image
+              src={portrait}
+              alt="Talha Majid, looking at the camera."
+              sizes="(min-width: 64rem) 22vw, 10rem"
+            />
+          </div>
         </div>
         <div className="col-span-12 lg:col-span-8 lg:col-start-5">
           <h2 id="about-title" className="type-section">

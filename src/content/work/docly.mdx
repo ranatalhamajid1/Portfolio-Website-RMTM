@@ -1,25 +1,34 @@
-import editor from "@/assets/work/docly-editor.webp";
+import together from "@/assets/work/docly-together.webp";
+import replay from "@/assets/work/docly-replay.webp";
 
 ## The problem
 
-Docly started as a take-home assignment: build a small version of Google Docs. The hard part was the time limit. A document editor can grow forever, so I had to choose what really matters.
+Docly started as a take-home assignment: build a small version of Google Docs. It worked, but it was one more editor. I came back to it with one question. When several people write on a page, how do you see who wrote what, and what got lost?
 
 ## What I built
 
-You log in, write, and share a document with someone by their email. Text and markdown files can be imported and turn into normal documents, with their headings and lists in place.
+You start a page without an account and send the link to a friend. You both write on it at the same time, and each cursor carries its writer's name and colour.
 
 <Shot
-  src={editor}
-  alt="The Docly editor with a checklist, a small toolbar and a note that says unsaved changes."
-  caption="The editor. The note at the top always says if your work is saved."
+  src={together}
+  alt="A Docly page about a trip, with a second writer's red cursor and name in the text."
+  caption="Two people on one page. The red cursor belongs to the second writer."
 />
 
-The editor saves by itself five seconds after you stop typing. The person who owns a document can rename, delete and share it. The people it is shared with can read and edit it, nothing more.
+Then you can replay the page. Drag the slider and it writes itself again, in each person's colour, with every deleted word still there. You can go back to any moment.
+
+<Shot
+  src={replay}
+  alt="The same page in replay, with one writer's words in blue, the other's in red and a time slider below."
+  caption="Replay. Blue is the first writer, red is the second, and crossed out words were deleted."
+/>
 
 ## One hard decision
 
-It would have been easy to hide the Delete button from people who should not use it, and stop there. But hiding a button protects nothing. Anyone can still send the request.
+The simple way to save a page is to keep its latest version. It is small and quick, but it forgets everything that came before. And if two people save at once, one of them loses their work.
 
-So the browser decides nothing. On every request, the server checks who owns the document and who it was shared with.
+So Docly keeps changes instead of versions. Each page is a Yjs document, which can merge changes in any order. The server stores every change with its writer and its time, and the replay rebuilds the page from them.
 
-Login is simple on purpose, because the assignment asked for test users only. The project notes say so, and list what has to change before real people use it.
+It means more to store for each page. In return, nobody overwrites anybody, and nothing you cross out is lost.
+
+The demo server is on free hosting, so it forgets its pages when it restarts.
