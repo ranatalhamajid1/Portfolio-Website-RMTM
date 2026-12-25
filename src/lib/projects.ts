@@ -4,7 +4,7 @@ import securebank from "@/assets/work/securebank-home.webp";
 import docly from "@/assets/work/docly-home.webp";
 import garageflow from "@/assets/work/garageflow-workshop.webp";
 import securityHub from "@/assets/work/security-hub-home.webp";
-import heararound from "@/assets/work/heararound-concept.webp";
+import heararound from "@/assets/work/heararound-home.webp";
 import spectraops from "@/assets/work/spectraops-home.webp";
 
 export type Project = {
@@ -104,23 +104,23 @@ export const projects: Project[] = [
     name: "HearAround",
     kind: "Final year project, in development",
     summary:
-      "An Android app that listens for important sounds and tells deaf and hard-of-hearing people about them.",
+      "An Android app that listens for 11 important sounds and shows them to deaf and hard-of-hearing people.",
     description:
       "HearAround, my final year project: an Android app that turns important sounds into alerts for deaf people.",
-    part: "I lead the Android app, the on-phone sound model, privacy and testing, in a team of three.",
+    part: "I lead the Android listening service, privacy and testing, in a team of three.",
     image: heararound,
     imageAlt:
-      "Drawing of two phone screens: a list of sounds to listen for, and a full-screen alert that says doorbell.",
-    tone: "light-dark(#0e2f29, #0e2f29)",
+      "Three HearAround screens: the app listening, a full-screen doorbell alert, and the list of sounds with a switch for each.",
+    tone: "light-dark(#17122b, #17122b)",
     stack: ["Kotlin", "Jetpack Compose", "TensorFlow Lite", "YAMNet"],
     layers: {
-      interface: "One sound, one screen: a huge name and a vibration of its own.",
+      interface: "One sound, one screen: its name in English and Urdu, and a vibration that shows how urgent it is.",
       logic: "Several guesses must agree before the phone alerts you.",
-      security: "Sound is checked on the phone and thrown away. It is never uploaded.",
+      security: "Sound is checked on the phone and thrown away. The app has no internet permission.",
       data: "Only a text list of past alerts, kept on the phone.",
     },
     liveNote:
-      "The app is still being built. The picture is a drawing of the plan, not a screenshot.",
+      "The app is still being built and is not on the Play Store. The screens are from the app, with sample alerts.",
   },
   {
     slug: "garageflow",

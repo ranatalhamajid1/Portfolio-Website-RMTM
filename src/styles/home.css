@@ -644,13 +644,13 @@
   left: auto;
 }
 
-/* HearAround: its own dark green band, in both themes. */
+/* HearAround: its own dark violet band, in both themes. */
 .work-hear {
-  --ink-2: #b5d3c8;
+  --ink-2: #c8c1e0;
   --line: #ffffff2b;
   overflow: hidden;
-  background: #0e2f29;
-  color: #f1fbf6;
+  background: #17122b;
+  color: #f6f3ff;
 }
 
 .work-hear > div {
@@ -829,7 +829,7 @@
 
   .stage-hear .front {
     top: 0;
-    left: -8%;
+    left: 0;
     width: 116%;
   }
 
